@@ -4,6 +4,6 @@ import java.util.Map;
 public class Estoque {
     
     Map<String, Integer> aa = new HashMap<>();
-    aa.put("Computador",2);
+    aa.put("  Computador",2);
     
 }
