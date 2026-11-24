@@ -1,9 +1,9 @@
 import java.util.HashMap;
 import java.util.Map;
-import produto;
 
 public class Estoque {
-    Map<String, Integer> produto = new HashMap<>();
-    produto.put("Computador",2);
+    
+    Map<String, Integer> aa = new HashMap<>();
+    aa.put("Computador",2);
     
 }

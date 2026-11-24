@@ -29,7 +29,7 @@ public class Produto {
 
     public void setDescricao(String y) {
         if (y) {
-
+            this.descricao = y;
         } else {
             System.out.println("A descrição deve conter o nome");
         }
