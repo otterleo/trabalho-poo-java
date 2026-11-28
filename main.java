@@ -18,8 +18,7 @@ public class Main {
                 "\n(0) Fechar" +
                 "\nEscolha uma das operacoes acima: ";
 
-        System.out.print(txtOp);
-        String opcao = scanner.nextLine();
+        String opcao = "";
 
         String showMsg = "";
 
@@ -32,26 +31,21 @@ public class Main {
                 case "1":
                     System.out.print("Insira a descricao: ");
                     String desc = scanner.nextLine();
-
                     if (estoque.validarDesc(desc)) {
-
+                        estoque.insDesc(desc);
                         System.out.print("Insira a quantidade: ");
                         int qtd = Integer.parseInt(scanner.nextLine());
+                        estoque.insQtd(qtd);
 
                         if (estoque.validarQuantidade(qtd)) {
                             System.out.print("Insira o preco: ");
                             double preco = Float.parseFloat(scanner.nextLine());
-                            Produto novoProduto = new Produto(desc, qtd, preco);
-                            estoque.inserirEstoque(novoProduto);
-
+                            estoque.insPreco(preco);
+                            estoque.cadastItem();
+                            System.out.println("Produto cadastrado");
                         }
-
-                    } else {
-                        System.out.println("Produto cadastrado");
                     }
-
                     break;
-
                 case "2":
                     showMsg = "a";
                     break;

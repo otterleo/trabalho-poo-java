@@ -1,12 +1,14 @@
+import java.util.Scanner;
+
 public class Produto {
     private String descricao;
     private int quantidade;
     private double preco;
+    private double precoCerto;
+    private int qtdCerto;
+    Scanner scanner = new Scanner(System.in);
 
-    public Produto(String descricao, int quantidade, double preco) {
-        this.descricao = descricao;
-        this.quantidade = quantidade;
-        this.preco = preco;
+    public Produto() {
     }
 
     // Getters
@@ -25,28 +27,28 @@ public class Produto {
 
     // Setters
 
-    public void addItem(int x) {
-        if (x >= 1) {
-            this.quantidade = x;
-        } else {
-            System.out.println("A quantidade não pode ser negativa");
-        }
-    }
-
     public void setDescricao(String y) {
-        if (y.equals("")) {
-            this.descricao = y;
-        } else {
-            System.out.println("A descrição deve conter o nome");
-        }
+        this.descricao = y;
     }
 
     public void setPreco(double val) {
-        if (val >= 0) {
-            this.preco = val;
-        } else {
-            System.out.println("Valor negativo ou com caracteres invalidos");
+        this.precoCerto = val;
+        while (precoCerto <= 0) {
+            System.out.print("O valor tem que ser maior que zero: ");
+            this.precoCerto = Float.parseFloat(scanner.nextLine());
         }
+        this.preco = this.precoCerto;
+
+    }
+
+    public void addItem(int val) {
+        this.qtdCerto = val;
+        while (qtdCerto <= 0) {
+            System.out.print("O valor tem que ser maior que zero: ");
+            this.qtdCerto = Integer.parseInt(scanner.nextLine());
+        }
+        this.quantidade = this.qtdCerto;
+
     }
 
 }
