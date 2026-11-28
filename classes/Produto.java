@@ -1,10 +1,12 @@
 public class Produto {
-    private String descricao = "";
+    private String descricao;
     private int quantidade;
+    private double preco;
 
-    public produto(String descricao, Int quantidade) {
+    public Produto(String descricao, int quantidade, double preco) {
         this.descricao = descricao;
         this.quantidade = quantidade;
+        this.preco = preco;
     }
 
     // Getters
@@ -13,13 +15,17 @@ public class Produto {
         return this.quantidade;
     }
 
-    public string getDescricao() {
+    public String getDescricao() {
         return this.descricao;
+    }
+
+    public double getPreco() {
+        return this.preco;
     }
 
     // Setters
 
-    public void setQuantidade(int x) {
+    public void addItem(int x) {
         if (x >= 1) {
             this.quantidade = x;
         } else {
@@ -28,10 +34,18 @@ public class Produto {
     }
 
     public void setDescricao(String y) {
-        if (y) {
+        if (y.equals("")) {
             this.descricao = y;
         } else {
             System.out.println("A descrição deve conter o nome");
+        }
+    }
+
+    public void setPreco(double val){
+        if (val >= 0){
+            this.preco = val;
+        }else{
+            System.out.println("Valor negativo ou com caracteres invalidos")
         }
     }
 }

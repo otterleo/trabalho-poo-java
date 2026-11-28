@@ -1,11 +1,18 @@
-import java.util.HashMap;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Estoque {
-    
-    Map<String, Integer> aa = new HashMap<>();
-    aa.put("  Computador",2);
-    
-    
-    
+    private Produto produto;
+
+    private List<Produto> listaEstoque = new ArrayList<>();
+
+    public void validarDesc(String desc) {
+        for (Produto p : listaEstoque) {
+            if (p.getDescricao() == "a") {
+
+            }
+        }
+
+    }
+
 }
