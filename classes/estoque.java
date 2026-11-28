@@ -17,7 +17,6 @@ public class Estoque {
                 return false;
 
             }
-
         }
         return true;
     }
@@ -28,10 +27,8 @@ public class Estoque {
                 System.out.println("Quantidade acima da existente.");
                 return false;
             }
-
         }
         return true;
-
     }
 
     public void insDesc(String desc) {
