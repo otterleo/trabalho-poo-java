@@ -48,7 +48,5 @@ public class Produto {
             this.qtdCerto = Integer.parseInt(scanner.nextLine());
         }
         this.quantidade = this.qtdCerto;
-
     }
-
 }
