@@ -41,11 +41,12 @@ public class Produto {
         }
     }
 
-    public void setPreco(double val){
-        if (val >= 0){
+    public void setPreco(double val) {
+        if (val >= 0) {
             this.preco = val;
-        }else{
-            System.out.println("Valor negativo ou com caracteres invalidos")
+        } else {
+            System.out.println("Valor negativo ou com caracteres invalidos");
         }
     }
+
 }

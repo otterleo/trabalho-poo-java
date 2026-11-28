@@ -2,17 +2,50 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Estoque {
-    private Produto produto;
+
+    public Estoque() {
+    };
 
     private List<Produto> listaEstoque = new ArrayList<>();
 
-    public void validarDesc(String desc) {
+    public boolean validarDesc(String desc) {
         for (Produto p : listaEstoque) {
-            if (p.getDescricao() == "a") {
+            if (desc.equals(p.getDescricao())) {
+                System.out.println("Produto existente");
+                return false;
 
             }
+
+        }
+        return true;
+    }
+
+    public boolean validarQuantidade(int qtd) {
+        for (Produto p : listaEstoque) {
+            if (qtd > p.getQuantidade()) {
+                System.out.println("Quantidade acima da existente.");
+                return false;
+            }
+
+        }
+        return true;
+
+    }
+
+    public void inserirEstoque(Produto produto) {
+        listaEstoque.add(produto);
+    }
+
+    public void listarProdutos() {
+        if (listaEstoque.isEmpty()) {
+            System.out.println("O estoque está vazio.");
+            return;
         }
 
+        System.out.println("--- LISTA DE PRODUTOS ---");
+        for (Produto p : listaEstoque) {
+            System.out.println("Descrição: " + p.getDescricao() + " | Qtd: " + p.getQuantidade());
+        }
     }
 
 }

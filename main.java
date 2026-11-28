@@ -4,6 +4,8 @@ public class Main {
     public static void main(String[] args) {
         // System.out.println("Rodando");
 
+        Estoque estoque = new Estoque(); // Instancia o objeto!
+
         Scanner scanner = new Scanner(System.in);
 
         String txtOp = "====Menu====" +
@@ -31,28 +33,39 @@ public class Main {
                     System.out.print("Insira a descricao: ");
                     String desc = scanner.nextLine();
 
-                    System.out.print("Insira a quantidade: ");
-                    int qtd = Integer.parseInt(scanner.nextLine());
+                    if (estoque.validarDesc(desc)) {
 
-                    System.out.print("Insira o preco: ");
-                    double preco = Float.parseFloat(scanner.nextLine());
+                        System.out.print("Insira a quantidade: ");
+                        int qtd = Integer.parseInt(scanner.nextLine());
 
-                    Produto item = new Produto(desc, qtd, preco);
+                        if (estoque.validarQuantidade(qtd)) {
+                            System.out.print("Insira o preco: ");
+                            double preco = Float.parseFloat(scanner.nextLine());
+                            Produto novoProduto = new Produto(desc, qtd, preco);
+                            estoque.inserirEstoque(novoProduto);
+
+                        }
+
+                    } else {
+                        System.out.println("Produto cadastrado");
+                    }
 
                     break;
+
                 case "2":
-                    showMsg = "";
+                    showMsg = "a";
                     break;
                 case "3":
-                    showMsg = "";
+                    showMsg = "a";
                     break;
-                case "7":
-                    showMsg = "";
+                case "4":
+                    estoque.listarProdutos();
                     break;
                 case "0":
                     System.out.println("Finalizado!");
+                    break;
                 default:
-                    showMsg = "";
+                    showMsg = "a";
                     break;
             }
             System.out.println("\n-----" + showMsg + "\n-----");
