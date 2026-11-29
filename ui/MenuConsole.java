@@ -1,13 +1,14 @@
 import java.util.Scanner;
 
-public class Interface {
+public class MenuConsole {
 
-    Interface() {
+    MenuConsole() {
 
     };
 
     Scanner scanner = new Scanner(System.in);
     Estoque estoque = new Estoque();
+    Produto inserirProduto;
 
     public void selecionaMedida() {
 
@@ -33,7 +34,7 @@ public class Interface {
 
                     break;
                 case "3":
-                    Massa grupoMassa = new Massa();
+                    inserirProduto = new Massa(desc, qtd, preco);
                     break;
                 case "4":
 
@@ -80,7 +81,7 @@ public class Interface {
                         if (estoque.validarQuantidade(qtd)) {
                             System.out.print("Insira o preco: ");
                             double preco = Float.parseFloat(scanner.nextLine());
-                            estoque.cadastrar(null);
+                            estoque.cadastrar(grupoMassa);
                             System.out.println("Produto cadastrado");
                         }
                     }

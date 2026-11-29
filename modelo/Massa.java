@@ -5,7 +5,7 @@ public class Massa extends Produto {
     }
 
     @Override
-    public String setUnd() {
+    public String getUnidade() {
         return "kg";
     }
 

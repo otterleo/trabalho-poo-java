@@ -1,17 +1,17 @@
-import java.util.Scanner;
+package produto;
 
 public abstract class Produto {
     private String descricao;
     private double quantidade;
     private double preco;
-    private String und;
-    Scanner scanner = new Scanner(System.in);
 
-    protected Produto(String descricao, double quantidade, double preco, String und) {
+    protected Produto(
+            String descricao,
+            double quantidade,
+            double preco) {
         this.descricao = descricao;
         this.quantidade = quantidade;
         this.preco = preco;
-        this.und = und;
 
     }
 
@@ -29,10 +29,6 @@ public abstract class Produto {
         return this.preco;
     }
 
-    public String getUnd() {
-        return this.und;
-    }
-
     // Setters
 
     public void setDescricao(String y) {
@@ -43,7 +39,6 @@ public abstract class Produto {
         this.preco = val;
         while (this.preco <= 0) {
             System.out.print("O valor tem que ser maior que zero: ");
-            this.preco = Float.parseFloat(scanner.nextLine());
         }
     }
 
@@ -51,11 +46,10 @@ public abstract class Produto {
         this.quantidade = val;
         while (this.quantidade <= 0) {
             System.out.print("O valor tem que ser maior que zero: ");
-            this.quantidade = Integer.parseInt(scanner.nextLine());
         }
 
     }
 
-    public abstract String setUnd();
+    public abstract String getUnidade();
 
 }
