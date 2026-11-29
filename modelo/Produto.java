@@ -1,4 +1,4 @@
-package produto;
+package modelo;
 
 public abstract class Produto {
     private String descricao;
@@ -51,5 +51,9 @@ public abstract class Produto {
     }
 
     public abstract String getUnidade();
+
+    public void registrarRetirada(double qtd) {
+
+    }
 
 }

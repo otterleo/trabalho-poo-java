@@ -1,6 +1,8 @@
+package modelo;
+
 public class Massa extends Produto {
-    public Massa(String descricao, double quantidade, double preco, String und) {
-        super(descricao, quantidade, preco, und);
+    public Massa(String descricao, double quantidade, double preco) {
+        super(descricao, quantidade, preco);
 
     }
 

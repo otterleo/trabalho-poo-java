@@ -3,12 +3,17 @@ package servico;
 import java.util.ArrayList;
 import java.util.List;
 
+import relatorio.*;
+
+import modelo.*;
+
 public class Estoque {
 
-    public Estoque() {
-    };
-
     private List<Produto> listaEstoque = new ArrayList<>();
+
+    public void gerarRelatorio(Relatorio relatorio) {
+        relatorio.gerar(listaEstoque);
+    }
 
     public boolean validarDesc(String desc) {
         for (Produto p : listaEstoque) {
@@ -50,7 +55,7 @@ public class Estoque {
                     "Descrição: " + p.getDescricao() +
                             " | Qtd: " + p.getQuantidade() +
                             " | Preco: " + p.getPreco() +
-                            " | Unidade: " + p.getUnd());
+                            " | Unidade: " + p.getUnidade());
         }
     }
 
