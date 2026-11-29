@@ -3,8 +3,6 @@ import java.util.List;
 
 public class Estoque {
 
-    Produto novoProduto = new Produto();
-
     public Estoque() {
     };
 
@@ -17,6 +15,7 @@ public class Estoque {
                 return false;
 
             }
+
         }
         return true;
     }
@@ -27,24 +26,14 @@ public class Estoque {
                 System.out.println("Quantidade acima da existente.");
                 return false;
             }
+
         }
         return true;
+
     }
 
-    public void insDesc(String desc) {
-        novoProduto.setDescricao(desc);
-    }
-
-    public void insQtd(int qtd) {
-        novoProduto.addItem(qtd);
-    }
-
-    public void insPreco(double preco) {
-        novoProduto.setPreco(preco);
-    }
-
-    public void cadastItem() {
-        listaEstoque.add(novoProduto);
+    public void cadastrar(Produto prod) {
+        listaEstoque.add(prod);
     }
 
     public void listarProdutos() {
@@ -58,7 +47,8 @@ public class Estoque {
             System.out.println(
                     "Descrição: " + p.getDescricao() +
                             " | Qtd: " + p.getQuantidade() +
-                            " | Preco: " + p.getPreco());
+                            " | Preco: " + p.getPreco() +
+                            " | Unidade: " + p.getUnd());
         }
     }
 

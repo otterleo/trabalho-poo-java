@@ -1,19 +1,23 @@
 import java.util.Scanner;
 
-public class Produto {
+public abstract class Produto {
     private String descricao;
-    private int quantidade;
+    private double quantidade;
     private double preco;
-    private double precoCerto;
-    private int qtdCerto;
+    private String und;
     Scanner scanner = new Scanner(System.in);
 
-    public Produto() {
+    protected Produto(String descricao, double quantidade, double preco, String und) {
+        this.descricao = descricao;
+        this.quantidade = quantidade;
+        this.preco = preco;
+        this.und = und;
+
     }
 
     // Getters
 
-    public int getQuantidade() {
+    public double getQuantidade() {
         return this.quantidade;
     }
 
@@ -25,6 +29,10 @@ public class Produto {
         return this.preco;
     }
 
+    public String getUnd() {
+        return this.und;
+    }
+
     // Setters
 
     public void setDescricao(String y) {
@@ -32,21 +40,22 @@ public class Produto {
     }
 
     public void setPreco(double val) {
-        this.precoCerto = val;
-        while (precoCerto <= 0) {
+        this.preco = val;
+        while (this.preco <= 0) {
             System.out.print("O valor tem que ser maior que zero: ");
-            this.precoCerto = Float.parseFloat(scanner.nextLine());
+            this.preco = Float.parseFloat(scanner.nextLine());
         }
-        this.preco = this.precoCerto;
+    }
+
+    public void addItem(double val) {
+        this.quantidade = val;
+        while (this.quantidade <= 0) {
+            System.out.print("O valor tem que ser maior que zero: ");
+            this.quantidade = Integer.parseInt(scanner.nextLine());
+        }
 
     }
 
-    public void addItem(int val) {
-        this.qtdCerto = val;
-        while (qtdCerto <= 0) {
-            System.out.print("O valor tem que ser maior que zero: ");
-            this.qtdCerto = Integer.parseInt(scanner.nextLine());
-        }
-        this.quantidade = this.qtdCerto;
-    }
+    public abstract String setUnd();
+
 }
