@@ -9,7 +9,10 @@ public class RelatorioCompleto implements Relatorio {
     public void gerar(List<Produto> produtos) {
         System.out.println("--- Todos os produtos ---");
         for (Produto p : produtos) {
-            System.out.println(p);
+            System.out.println(
+                    "Descrição: " + p.getDescricao() +
+                            " | Qtd: " + p.getQuantidade() + " " + p.getUnidade() +
+                            " | Preco: " + p.getPreco());
         }
     }
 }

@@ -20,7 +20,6 @@ public class Estoque {
             if (desc.equals(p.getDescricao())) {
                 System.out.println("Produto existente");
                 return false;
-
             }
 
         }
@@ -33,7 +32,6 @@ public class Estoque {
                 System.out.println("Quantidade acima da existente.");
                 return false;
             }
-
         }
         return true;
 
@@ -43,20 +41,8 @@ public class Estoque {
         listaEstoque.add(prod);
     }
 
-    public void listarProdutos() {
-        if (listaEstoque.isEmpty()) {
-            System.out.println("O estoque está vazio.");
-            return;
-        }
-
-        System.out.println("\n--- LISTA DE PRODUTOS ---");
-        for (Produto p : listaEstoque) {
-            System.out.println(
-                    "Descrição: " + p.getDescricao() +
-                            " | Qtd: " + p.getQuantidade() +
-                            " | Preco: " + p.getPreco() +
-                            " | Unidade: " + p.getUnidade());
-        }
+    public List<Produto> getLista() {
+        return listaEstoque;
     }
 
 }

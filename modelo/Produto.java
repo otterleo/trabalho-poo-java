@@ -12,7 +12,6 @@ public abstract class Produto {
         this.descricao = descricao;
         this.quantidade = quantidade;
         this.preco = preco;
-
     }
 
     // Getters
@@ -37,23 +36,13 @@ public abstract class Produto {
 
     public void setPreco(double val) {
         this.preco = val;
-        while (this.preco <= 0) {
-            System.out.print("O valor tem que ser maior que zero: ");
-        }
     }
 
     public void addItem(double val) {
         this.quantidade = val;
-        while (this.quantidade <= 0) {
-            System.out.print("O valor tem que ser maior que zero: ");
-        }
 
     }
 
     public abstract String getUnidade();
-
-    public void registrarRetirada(double qtd) {
-
-    }
 
 }
