@@ -1,9 +1,9 @@
 import java.util.ArrayList;
 import java.util.List;
 
-public class Estoque {
+public class estoque {
 
-    public Estoque() {
+    public estoque() {
     };
 
     private List<Produto> listaEstoque = new ArrayList<>();

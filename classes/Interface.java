@@ -7,7 +7,7 @@ public class Interface {
     };
 
     Scanner scanner = new Scanner(System.in);
-    Estoque estoque = new Estoque();
+    estoque estoque = new estoque();
 
     public void selecionaMedida() {
 
