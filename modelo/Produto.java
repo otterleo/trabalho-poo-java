@@ -8,7 +8,6 @@ public abstract class Produto {
     private String descricao;
     private double quantidade;
     private double preco;
-    private String und;
     private List<Movimentacao> movimentacoes = new ArrayList<>();
 
     Scanner scanner = new Scanner(System.in);
