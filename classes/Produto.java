@@ -1,10 +1,14 @@
 import java.util.Scanner;
+import java.util.List;
+import java.util.ArrayList;
 
 public abstract class Produto {
     private String descricao;
     private double quantidade;
     private double preco;
     private String und;
+    private List<Movimentacao> movimentacoes = new ArrayList<>();
+
     Scanner scanner = new Scanner(System.in);
 
     protected Produto(String descricao, double quantidade, double preco, String und) {
