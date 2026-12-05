@@ -1,16 +1,13 @@
 package modelo;
 
-import java.util.Scanner;
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
 public abstract class Produto {
     private String descricao;
     private double quantidade;
     private double preco;
     private List<Movimentacao> movimentacoes = new ArrayList<>();
-
-    Scanner scanner = new Scanner(System.in);
 
     protected Produto(String descricao, double quantidade, double preco) {
         this.descricao = descricao;
@@ -44,6 +41,11 @@ public abstract class Produto {
     }
 
     public void addItem(double val) {
+        if (val <= 0) {
+            System.out.println("O valor tem que ser maior que zero.");
+            return;
+        }
+
         this.quantidade += val;
         registrarMovimentacao("Entrada", val);
     }
@@ -82,5 +84,10 @@ public abstract class Produto {
     }
 
     public abstract String getUnidade();
+
+    @Override
+    public String toString() {
+        return getDescricao() + " | " + getQuantidade() + " " + getUnidade() + " | R$ " + getPreco();
+    }
 
 }

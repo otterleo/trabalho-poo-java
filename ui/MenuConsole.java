@@ -1,11 +1,10 @@
 package ui;
 
 import java.util.Scanner;
-
-import servico.*;
 import modelo.*;
 import relatorio.Relatorio;
 import relatorio.RelatorioCompleto;
+import servico.*;
 
 public class MenuConsole {
 
@@ -65,18 +64,61 @@ public class MenuConsole {
     }
 
     public void registrarEntrada() {
+        System.out.println("Insira a Descricao do produto: ");
+        String desc = scanner.nextLine().trim();
 
+        Produto p = estoque.buscarPorDescricao(desc);
+        if (p == null) {
+            System.out.println("Produto não encontrado.");
+            return;
+        }
+
+        double qtd = validarPositivo("a quantidade de entrada");
+        p.addItem(qtd);
+        System.out.println("Entrada registrada! Nova quantidade: " + p.getQuantidade() + " " + p.getUnidade());
     }
 
     public void registrarRetirada() {
+        System.out.println("Insira a descricao do produto: ");
+        String desc = scanner.nextLine().trim();
 
+        Produto p = estoque.buscarPorDescricao(desc);
+        if (p == null) {
+            System.out.println("Produto nao encontrado.");
+            return;
+        }
+
+        double qtd = validarPositivo("a quantidade de retirada");
+        p.removeItem(qtd);
+        System.out.println("Quantidade atual: " + p.getQuantidade() + " " + p.getUnidade());
     }
 
     public void buscar() {
+        System.out.println("Insira a descricao do produto: ");
+        String desc = scanner.nextLine().trim();
+
+        Produto p = estoque.buscarPorDescricao(desc);
+        if (p == null) {
+            System.out.println("Produto nao encontrado.");
+            return;
+        }
+
+        System.out.println("Produto encontrado: ");
+        System.out.println(p);
+        System.out.println("--- movimentacoes ---");
+        p.listarMovimentacoes();
 
     }
 
     public void excluir() {
+        System.out.println("Insira a descricao do produto para excluir: ");
+        String desc = scanner.nextLine().trim();
+
+        if (estoque.excluir(desc)) {
+            System.out.println("Produto excluido com sucesso!");
+        } else {
+            System.out.println("Produto nao encontrado.");
+        }
 
     }
 
@@ -86,25 +128,37 @@ public class MenuConsole {
         grupo = scanner.nextLine().trim();
         switch (grupo) {
             case "1":
-                System.out.println("1");
+                Area novaArea = new Area(desc, qtd, preco);
+                estoque.cadastrar(novaArea);
+                System.out.println("Produto cadastrado com sucesso!");
                 break;
             case "2":
-                System.out.println("2");
+                Comprimento novoComp = new Comprimento(desc, qtd, preco);
+                estoque.cadastrar(novoComp);
+                System.out.println("Produto cadastrado com sucesso!");
                 break;
             case "3":
                 Massa novaMassa = new Massa(desc, qtd, preco);
                 estoque.cadastrar(novaMassa);
+                System.out.println("Produto cadastrado com sucesso!");
                 break;
             case "4":
-                System.out.println("4");
+                Unidade novaUnidade = new Unidade(desc, qtd, preco);
+                estoque.cadastrar(novaUnidade);
+                System.out.println("Produto cadastrado com sucesso!");
+                break;
+            case "5":
+                Volume novoVolume = new Volume(desc, qtd, preco);
+                estoque. cadastrar(novoVolume);
+                System.out.println("produto cadastrado com sucesso!");
                 break;
             case "0":
                 System.out.println("Finalizado!");
                 break;
             default:
                 System.out.println("Opcao invalida.");
+            
         }
-
     }
 
     public void relatorios() {
