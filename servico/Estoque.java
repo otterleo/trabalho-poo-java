@@ -24,17 +24,6 @@ public class Estoque {
         return true;
     }
 
-    public boolean validarQuantidade(int qtd) {
-        for (Produto p : listaEstoque) {
-            if (qtd > p.getQuantidade()) {
-                System.out.println("Quantidade acima da existente.");
-                return false;
-            }
-        }
-        return true;
-
-    }
-
     public void cadastrar(Produto prod) {
         listaEstoque.add(prod);
     }
