@@ -2,8 +2,7 @@ package ui;
 
 import java.util.Scanner;
 import modelo.*;
-import relatorio.Relatorio;
-import relatorio.RelatorioCompleto;
+import relatorio.*;
 import servico.*;
 
 public class MenuConsole {
@@ -171,7 +170,9 @@ public class MenuConsole {
                 r.gerar(estoque.getLista());
                 break;
             case "2":
-                System.out.println("2");
+                double valor = validarPositivo("o valor minimo");
+                Relatorio rAcima = new RelatorioAcimaDe(valor);
+                rAcima.gerar(estoque.getLista());
                 break;
             case "0":
                 System.out.println("Finalizado!");
