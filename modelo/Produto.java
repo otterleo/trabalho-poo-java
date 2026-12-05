@@ -1,6 +1,5 @@
 package modelo;
 
-import java.util.Scanner;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -9,8 +8,6 @@ public abstract class Produto {
     private double quantidade;
     private double preco;
     private List<Movimentacao> movimentacoes = new ArrayList<>();
-
-    Scanner scanner = new Scanner(System.in);
 
     protected Produto(String descricao, double quantidade, double preco) {
         this.descricao = descricao;
