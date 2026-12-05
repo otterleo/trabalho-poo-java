@@ -1,20 +1,22 @@
+package modelo;
+
 public class Volume extends Produto {
 
-    public Volume(String descricao, double quantidade, double preco, String und) {
-        super(descricao, quantidade, preco, und);
+    public Volume(String descricao, double quantidade, double preco) {
+        super(descricao, quantidade, preco);
     }
 
     public Volume(String descricao, int latas, double litrosPorLata, double precoPorLitro) {
-        this(descricao, latas * litrosPorLata, precoPorLitro, "L");
+        this(descricao, latas * litrosPorLata, precoPorLitro);
     }
 
     @Override
-    public String setUnd() {
+    public String getUnidade() {
         return "L";
     }
 
     @Override
     public String toString() {
-        return getDescricao() + " | " + getQuantidade() + " " + getUnd() + " | R$ " + getPreco();
+        return getDescricao() + " | " + getQuantidade() + " " + getUnidade() + " | R$ " + getPreco();
     }
 }

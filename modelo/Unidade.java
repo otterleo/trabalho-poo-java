@@ -1,11 +1,13 @@
+package modelo;
+
 public class Unidade extends Produto {
 
-    public Unidade(String descricao, double quantidade, double preco, String und) {
-        super(descricao, quantidade, preco, und);
+    public Unidade(String descricao, double quantidade, double preco) {
+        super(descricao, quantidade, preco);
     }
 
     @Override
-    public String setUnd() {
+    public String getUnidade() {
         return "und";
     }
 
