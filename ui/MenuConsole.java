@@ -10,7 +10,6 @@ import relatorio.RelatorioCompleto;
 public class MenuConsole {
 
     private Scanner scanner = new Scanner(System.in);
-    // private Estoque estoque = Estoque.cadastrar(Produto);
 
     private Estoque estoque = new Estoque();
 
@@ -51,7 +50,7 @@ public class MenuConsole {
             "\nInsira uma opcao acima:";
 
     public void mostrarMenu() {
-        System.out.println(textoMenu);
+        System.out.print(textoMenu);
     }
 
     public void cadastrar() {
