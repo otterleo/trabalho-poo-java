@@ -36,6 +36,46 @@ public class estoque {
         listaEstoque.add(prod);
     }
 
+    public Produto buscarProduto(String desc) {
+        for (Produto p : listaEstoque) {
+            if (desc.equals(p.getDescricao())) {
+                return p;
+            }
+        }
+        return null;
+    }
+
+    public void adicionarMercadoria(String desc, double qtd) {
+        Produto p = buscarProduto(desc);
+        if (p == null) {
+            System.out.println("Produto não encontrado.");
+            return;
+        }
+
+        p.addItem(qtd);
+    }
+
+    public void retirarMercadoria(String desc, double qtd) {
+        Produto p = buscarProduto(desc);
+        if (p == null) {
+            System.out.println("Produto não encontrado.");
+            return;
+        }
+
+        p.removeItem(qtd);
+    }
+
+    public void consultarMovimentacoes(String desc) {
+        Produto p = buscarProduto(desc);
+
+        if (p == null) {
+            System.out.println("Produto não encontrado.");
+            return;
+        }
+
+        p.listarMovimentacoes();
+    }
+
     public void listarProdutos() {
         if (listaEstoque.isEmpty()) {
             System.out.println("O estoque está vazio.");
