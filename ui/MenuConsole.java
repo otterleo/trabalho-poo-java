@@ -57,7 +57,10 @@ public class MenuConsole {
         String desc = scanner.nextLine().trim();
 
         if (estoque.validarDesc(desc)) {
-            grupoSel(desc, validarPositivo("a quantidade"), validarPositivo("o valor"));
+            String grupo = setGrupo();
+            double qtd = validarPositivo("a quantidade");
+            double valor = validarPositivo("o valor");
+            grupoSel(desc, qtd, valor, grupo);
         }
 
     }
@@ -121,10 +124,15 @@ public class MenuConsole {
 
     }
 
-    public void grupoSel(String desc, double qtd, double preco) {
+    public String setGrupo() {
         String grupo = "";
         System.out.println(textoGrupo);
         grupo = scanner.nextLine().trim();
+        return grupo;
+    }
+
+    public void grupoSel(String desc, double qtd, double preco, String grupo) {
+
         switch (grupo) {
             case "1":
                 Area novaArea = new Area(desc, qtd, preco);
@@ -148,7 +156,7 @@ public class MenuConsole {
                 break;
             case "5":
                 Volume novoVolume = new Volume(desc, qtd, preco);
-                estoque. cadastrar(novoVolume);
+                estoque.cadastrar(novoVolume);
                 System.out.println("produto cadastrado com sucesso!");
                 break;
             case "0":
@@ -156,7 +164,7 @@ public class MenuConsole {
                 break;
             default:
                 System.out.println("Opcao invalida.");
-            
+
         }
     }
 
