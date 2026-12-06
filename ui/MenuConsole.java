@@ -22,14 +22,14 @@ public class MenuConsole {
     }
 
     private String textoMenu = "====== Controle de Estoque ======" +
-            "\n(1) Cadastrar produto" +
-            "\n(2) Entrada de mercadoria" +
-            "\n(3) Retirada de mercadoria" +
-            "\n(4) Buscar produto" +
-            "\n(5) Listar produtos" +
-            "\n(6) Relatórios" +
-            "\n(7) Excluir produto" +
-            "\n(0) Sair" +
+            "\n (1) Cadastrar produto      " +
+            " | (5) Listar produtos        " +
+            "\n (2) Entrada de mercadoria  " +
+            " | (6) Relatórios             " +
+            "\n (3) Retirada de mercadoria " +
+            " | (0) Sair                   " +
+            "\n (4) Buscar produto         " +
+            "                 " +
             "\nInsira uma opcao acima:";
 
     private String textoMenuRelatorio = "====== Relatorios ======" +
@@ -39,13 +39,13 @@ public class MenuConsole {
             "\nInsira uma opcao acima:";
 
     private String textoGrupo = "====== Grupos ======" +
-            "\n(1) Area" +
-            "\n(2) Comprimento" +
-            "\n(3) Massa" +
-            "\n(4) Unidade" +
-            "\n(5) Volume" +
-            "\n(0) Sair" +
-            "\nInsira uma opcao acima:";
+            "\n | (1) Area (metros quadrados)" +
+            " | (2) Comprimento (metros)" +
+            " | (3) Massa (kg)" +
+            " | (4) Unitaria (un)" +
+            " | (5) Volume (litros)" +
+            " | (0) Sair" +
+            "\nInsira a unidade:";
 
     public void mostrarMenu() {
         System.out.print(textoMenu);
@@ -86,7 +86,7 @@ public class MenuConsole {
 
         Produto p = estoque.buscarPorDescricao(desc);
         if (p == null) {
-            System.out.println("Produto nao encontrado.");
+            System.out.println("\n========" + "Produto nao encontrado." + "\n=======");
             return;
         }
 
@@ -101,11 +101,11 @@ public class MenuConsole {
 
         Produto p = estoque.buscarPorDescricao(desc);
         if (p == null) {
-            System.out.println("Produto nao encontrado.");
+            System.out.println("\n========" + "Produto nao encontrado." + "\n=======");
             return;
         }
 
-        System.out.println("Produto encontrado: ");
+        System.out.println("\n========" + "Produto nao encontrado." + "\n=======");
         System.out.println(p);
         System.out.println("--- movimentacoes ---");
         p.listarMovimentacoes();
@@ -135,6 +135,7 @@ public class MenuConsole {
 
         switch (grupo) {
             case "1":
+
                 Area novaArea = new Area(desc, qtd, preco);
                 estoque.cadastrar(novaArea);
                 System.out.println("Produto cadastrado com sucesso!");
@@ -145,6 +146,7 @@ public class MenuConsole {
                 System.out.println("Produto cadastrado com sucesso!");
                 break;
             case "3":
+                System.out.print(qtd + "kg de " + desc);
                 Massa novaMassa = new Massa(desc, qtd, preco);
                 estoque.cadastrar(novaMassa);
                 System.out.println("Produto cadastrado com sucesso!");
