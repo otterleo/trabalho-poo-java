@@ -1,6 +1,6 @@
 package modelo;
 
-public class Volume extends Produto {
+public class Volume extends ProdutoMedido {
 
     public Volume(String descricao, double quantidade, double preco) {
         super(descricao, quantidade, preco);
