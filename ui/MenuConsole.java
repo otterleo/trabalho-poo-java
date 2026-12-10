@@ -9,27 +9,37 @@ public class MenuConsole {
 
     private Scanner scanner = new Scanner(System.in);
 
-    private Estoque estoque = new Estoque();
+    private Estoque estoque = Estoque.getInstance();
 
     public double validarPositivo(String x) {
-        System.out.println("Insira " + x);
-        double qtd = Double.parseDouble(scanner.nextLine().trim());
-        while (qtd <= 0) {
-            System.out.print("O valor tem que ser maior que zero: ");
-            qtd = Double.parseDouble(scanner.nextLine().trim());
+        while (true) {
+            System.out.println("Insira " + x);
+
+            try {
+                double qtd = Double.parseDouble(scanner.nextLine().trim());
+
+                if (Double.isFinite(qtd) && qtd > 0) {
+                    return qtd;
+                }
+
+                System.out.println("O valor tem que ser maior que zero e finito.");
+
+            } catch (NumberFormatException e) {
+                System.out.println("Valor invalido. Digite um numero.");
+            }
         }
-        return qtd;
+
     }
 
     private String textoMenu = "====== Controle de Estoque ======" +
             "\n (1) Cadastrar produto      " +
             " | (5) Listar produtos        " +
             "\n (2) Entrada de mercadoria  " +
-            " | (6) Relatórios             " +
+            " | (6) Relatorios             " +
             "\n (3) Retirada de mercadoria " +
-            " | (0) Sair                   " +
+            " | (7) Excluir produto        " +
             "\n (4) Buscar produto         " +
-            "                 " +
+            " | (0) Sair                   " +
             "\nInsira uma opcao acima:";
 
     private String textoMenuRelatorio = "====== Relatorios ======" +
@@ -58,26 +68,67 @@ public class MenuConsole {
 
         if (estoque.validarDesc(desc)) {
             String grupo = setGrupo();
+
+            if (grupo.equals("0")) {
+                System.out.println("Cadastro cancelado.");
+                return;
+            }
+
             double qtd = validarPositivo("a quantidade");
             double valor = validarPositivo("o valor");
             grupoSel(desc, qtd, valor, grupo);
         }
-
     }
 
     public void registrarEntrada() {
-        System.out.println("Insira a Descricao do produto: ");
+        System.out.println("Insira a descricao do produto: ");
         String desc = scanner.nextLine().trim();
 
         Produto p = estoque.buscarPorDescricao(desc);
+
         if (p == null) {
-            System.out.println("Produto não encontrado.");
+            System.out.println("Produto nao encontrado.");
             return;
         }
 
-        double qtd = validarPositivo("a quantidade de entrada");
-        p.addItem(qtd);
-        System.out.println("Entrada registrada! Nova quantidade: " + p.getQuantidade() + " " + p.getUnidade());
+        System.out.println("(1) Entrada por quantidade");
+        System.out.println("(2) Entrada por embalagens");
+        System.out.println("(0) Cancelar");
+
+        String opcao = scanner.nextLine().trim();
+
+        switch (opcao) {
+            case "1":
+                double qtd = validarPositivo("a quantidade de entrada");
+                p.addItem(qtd);
+                break;
+
+            case "2":
+                double total = validarPositivo("o numero de embalagens");
+
+                if (total != Math.floor(total) || total > Integer.MAX_VALUE) {
+                    System.out.println("Informe um numero inteiro valido.");
+                    return;
+                }
+
+                int embalagens = (int) total;
+
+                double quantidadePorEmbalagem = validarPositivo("a quantidade por embalagem");
+
+                p.addItem(embalagens, quantidadePorEmbalagem);
+                break;
+
+            case "0":
+                System.out.println("Entrada cancelada.");
+                return;
+
+            default:
+                System.out.println("Opcao invalida.");
+                return;
+        }
+
+        System.out.println("Entrada registrada! Nova quantidade: "
+                + p.getQuantidade() + " " + p.getUnidade());
     }
 
     public void registrarRetirada() {
@@ -105,7 +156,7 @@ public class MenuConsole {
             return;
         }
 
-        System.out.println("\n========" + "Produto nao encontrado." + "\n=======");
+        System.out.println("\n========" + "Produto encontrado." + "\n=======");
         System.out.println(p);
         System.out.println("--- movimentacoes ---");
         p.listarMovimentacoes();
@@ -125,10 +176,16 @@ public class MenuConsole {
     }
 
     public String setGrupo() {
-        String grupo = "";
-        System.out.println(textoGrupo);
-        grupo = scanner.nextLine().trim();
-        return grupo;
+        while (true) {
+            System.out.println(textoGrupo);
+            String grupo = scanner.nextLine().trim();
+
+            if (grupo.matches("[0-5]")) {
+                return grupo;
+            }
+
+            System.out.println("Opcao invalida. Escolha de 0 a 5.");
+        }
     }
 
     public void grupoSel(String desc, double qtd, double preco, String grupo) {
@@ -146,7 +203,6 @@ public class MenuConsole {
                 System.out.println("Produto cadastrado com sucesso!");
                 break;
             case "3":
-                System.out.print(qtd + "kg de " + desc);
                 Massa novaMassa = new Massa(desc, qtd, preco);
                 estoque.cadastrar(novaMassa);
                 System.out.println("Produto cadastrado com sucesso!");

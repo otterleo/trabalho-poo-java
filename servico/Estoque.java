@@ -7,7 +7,16 @@ import relatorio.*;
 
 public class Estoque {
 
+    private static final Estoque instancia = new Estoque();
+
     private List<Produto> listaEstoque = new ArrayList<>();
+
+    private Estoque() {
+    }
+
+    public static Estoque getInstance() {
+        return instancia;
+    }
 
     public void gerarRelatorio(Relatorio relatorio) {
         relatorio.gerar(listaEstoque);
@@ -15,7 +24,7 @@ public class Estoque {
 
     public boolean validarDesc(String desc) {
         for (Produto p : listaEstoque) {
-            if (desc.equals(p.getDescricao())) {
+            if (desc.equalsIgnoreCase(p.getDescricao())) {
                 System.out.println("Produto existente");
                 return false;
             }
