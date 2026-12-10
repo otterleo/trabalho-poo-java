@@ -50,6 +50,15 @@ public abstract class Produto {
         registrarMovimentacao("Entrada", val);
     }
 
+    public void addItem(int embalagens, double quantidadePorEmbalagem) {
+        if (embalagens <= 0 || quantidadePorEmbalagem <= 0) {
+            System.out.println("Os valores devem ser maiores que zero.");
+            return;
+        }
+
+        addItem(embalagens * quantidadePorEmbalagem);
+    }
+
     public void removeItem(double val) {
         if (val <= 0) {
             System.out.println("O valor tem que ser maior que zero.");
